@@ -69,6 +69,14 @@ def respond(client, request, client_ip):
 
 def main():
     st.set_page_config(page_title="FlowTwin | Sai University", layout="wide")
+    st.html("""
+        <style>
+        [data-testid="stMainBlockContainer"] {
+            max-width: none;
+            padding-inline: 0;
+        }
+        </style>
+    """)
     deployment = bool(os.getenv("STREAMLIT_SHARING_MODE")) or os.getenv("APP_ENV") == "production"
     if deployment and (not os.getenv("DATABASE_URL") or not os.getenv("SECRET_KEY")):
         st.error("Set DATABASE_URL and SECRET_KEY in the app's deployment secrets.")
