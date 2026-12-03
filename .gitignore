@@ -4,3 +4,4 @@ __pycache__/
 *.db
 .env
 instance/
+.streamlit/secrets.toml

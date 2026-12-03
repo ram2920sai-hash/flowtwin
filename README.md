@@ -213,3 +213,22 @@ Open the studio → run a baseline → save it → add one serving point → sav
 again → compare → export CSV. As manager, publish a meal. As student, confirm
 attendance. As manager, record observed counts and weights and close the meal.
 Open Reports to show the separation between modeled outcomes and observed data.
+
+## Streamlit Community Cloud + Supabase
+
+Use `streamlit_app.py` as the app entry point. The embedded interface uses the
+existing FlowTwin frontend and Flask API. Include the entire `static/` folder
+in the repository.
+
+In Supabase, copy the **Session pooler** PostgreSQL connection string from
+**Connect**. Use a dedicated FlowTwin project with the Data API disabled because the backend connects directly to PostgreSQL. Set these
+values in **Advanced settings → Secrets** on Streamlit Community Cloud:
+
+```toml
+APP_ENV = "production"
+DATABASE_URL = "postgresql://USER:PASSWORD@HOST:5432/postgres?sslmode=require"
+SECRET_KEY = "replace-with-a-fresh-random-value-of-at-least-32-characters"
+```
+
+The first launch creates the tables. Local development can use the existing
+SQLite defaults with `python -m streamlit run streamlit_app.py`.
