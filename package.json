@@ -1,0 +1,1 @@
+{"name":"flowtwin-mess-studio","version":"1.0.0","private":true,"type":"module","scripts":{"vendor":"node scripts/vendor.mjs","check":"node --check static/app.js && node --check static/scene.js"},"dependencies":{"@fontsource-variable/inter":"^5.3.0","@fontsource-variable/manrope":"^5.3.0","three":"0.181.2"}}
