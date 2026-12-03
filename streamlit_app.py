@@ -74,6 +74,10 @@ def main():
         [data-testid="stMainBlockContainer"] {
             max-width: none;
             padding-inline: 0;
+            padding-block-start: 0;
+        }
+        [data-testid="stHeader"] {
+            display: none;
         }
         </style>
     """)
